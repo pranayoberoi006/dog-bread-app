@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dog Breed Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="container">
+        <h1 class="title">🐶 Dog Breed Recognition 🐾</h1>
+
+        <!-- Upload Image -->
+        <form method="POST" enctype="multipart/form-data" class="upload-form" id="upload-form">
+            <input type="file" name="dog_image" id="dog_image" accept="image/*" required>
+            <button type="submit">Upload & Predict</button>
+        </form>
+<!-- Result Card -->
+{% if breed %}
+<div class="result-card" id="result">
+    <h2>Predicted Breed: <span id="breed-name">{{ breed }}</span></h2>
+    <img id="dog-img" src="{{ url_for('uploaded_file', filename=filename) }}" alt="Dog Image" class="dog-image">
+    <button class="clear-btn" onclick="clearUpload()">Clear</button>
+</div>
+{% endif %}
+
+<!-- Live Camera Detection -->
+<div class="camera-section">
+    <h2>📷 Live Breed Detection</h2>
+    <video id="video" width="320" height="240" autoplay playsinline></video>
+    <button id="capture-btn">Capture & Predict</button>
+    <canvas id="canvas" width="224" height="224" style="display:none;"></canvas>
+
+    <!-- Live Result -->
+    <div class="result-card" id="live-result" style="display:none;">
+        <h2>Predicted Breed: <span id="live-breed"></span></h2>
+        <img id="live-img" src="" alt="Captured Dog" class="dog-image">
+        <button class="clear-btn" onclick="clearLive()">Clear</button>
+    </div>
+</div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
